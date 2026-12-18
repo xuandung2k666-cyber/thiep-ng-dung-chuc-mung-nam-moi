@@ -1500,7 +1500,6 @@ body.scene-4-active #fireworks-canvas {
   display: grid;
   grid-template-columns: repeat(3, minmax(115px, 145px));
   gap: 18px;
-  perspective: 1400px;
 }
 
 .lixi-card {
@@ -1510,14 +1509,14 @@ body.scene-4-active #fireworks-canvas {
   border: none;
   background: transparent;
   cursor: pointer;
-  perspective: 1200px;
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
   padding: 0;
-  transition: transform 0.3s var(--ease-luxury), filter 0.3s ease, opacity 0.4s ease;
+  transition: transform 0.3s var(--ease-luxury), opacity 0.4s ease;
 }
 
 .lixi-card:hover:not(:disabled) {
   transform: translateY(-8px) scale(1.04);
-  filter: drop-shadow(0 14px 24px rgba(246, 184, 200, 0.35));
 }
 
 .lixi-card:disabled {
@@ -1525,14 +1524,19 @@ body.scene-4-active #fireworks-canvas {
 }
 
 .lixi-card.lixi-dimmed {
-  opacity: 0.62;
+  opacity: 0.65;
   transform: scale(0.95);
 }
 
 .lixi-card.lixi-picked {
   transform: scale(1.08);
-  filter: drop-shadow(0 0 28px rgba(255, 215, 0, 0.72));
   z-index: 3;
+}
+
+.lixi-card.lixi-picked .lixi-back {
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.78),
+    0 0 28px rgba(255, 215, 0, 0.85);
 }
 
 .lixi-inner {
@@ -1574,6 +1578,7 @@ body.scene-4-active #fireworks-canvas {
 
 .lixi-card.lixi-opened .lixi-front {
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
