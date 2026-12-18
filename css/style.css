@@ -484,21 +484,21 @@ body.scene-4-active #fireworks-canvas {
   transform-style: preserve-3d;
 }
 
-/* Smooth GPU-composited Fantasy Transition Keyframes (no heavy blur) */
-.exit-zoom-in { animation: exitZoomIn 750ms var(--ease-luxury) forwards; }
-.enter-zoom-in { animation: enterZoomIn 800ms var(--ease-luxury) forwards; }
+/* Crisp, decisive 60fps GPU-composited transitions */
+.exit-zoom-in { animation: exitZoomIn 320ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+.enter-zoom-in { animation: enterZoomIn 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
 
-.exit-page-turn { animation: exitPageTurn 820ms var(--ease-3d) forwards; }
-.enter-flip-3d { animation: enterFlip3D 820ms var(--ease-luxury) forwards; }
+.exit-page-turn { animation: exitPageTurn 340ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+.enter-flip-3d { animation: enterFlip3D 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
 
-.exit-rotate-y { animation: exitRotateY 780ms var(--ease-3d) forwards; }
-.enter-zoom-out { animation: enterZoomOut 850ms var(--ease-luxury) forwards; }
+.exit-rotate-y { animation: exitRotateY 320ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+.enter-zoom-out { animation: enterZoomOut 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
 
-.exit-scale-3d { animation: exitScale3D 780ms var(--ease-3d) forwards; }
-.enter-rotate-x { animation: enterRotateX 820ms var(--ease-luxury) forwards; }
+.exit-scale-3d { animation: exitScale3D 320ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+.enter-rotate-x { animation: enterRotateX 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
 
-.exit-fade { animation: exitFade 650ms ease forwards; }
-.enter-fade { animation: enterFade 700ms ease forwards; }
+.exit-fade { animation: exitFade 280ms ease-in forwards; }
+.enter-fade { animation: enterFade 420ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both; }
 
 @keyframes exitZoomIn {
   0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }

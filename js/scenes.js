@@ -167,7 +167,7 @@ class SceneController {
     this._schedule(() => {
       this.isTransitioning = false;
       this.goToScene(2, 'zoom-in');
-    }, 2050);
+    }, 1650);
   }
 
   turnBookPageSequence() {
@@ -182,7 +182,7 @@ class SceneController {
     this._schedule(() => {
       this.isTransitioning = false;
       this.goToScene(3, 'page-turn');
-    }, 850);
+    }, 620);
   }
 
   exitWishesSequence() {
@@ -198,7 +198,7 @@ class SceneController {
     this._schedule(() => {
       this.isTransitioning = false;
       this.goToScene(4, 'rotate-y');
-    }, 750);
+    }, 520);
   }
 
   exitFireworksSequence() {
@@ -210,13 +210,13 @@ class SceneController {
     this.hero2027Box?.classList.add('zoom-finale');
 
     this._schedule(() => {
-      AnimationHelpers.triggerGoldFlash(600);
-    }, 450);
+      AnimationHelpers.triggerGoldFlash(480);
+    }, 320);
 
     this._schedule(() => {
       this.isTransitioning = false;
       this.goToScene(5, 'scale-3d');
-    }, 900);
+    }, 680);
   }
 
   launchFinalAndShowLixi() {
@@ -229,7 +229,7 @@ class SceneController {
     this._schedule(() => {
       this.isTransitioning = false;
       this.goToScene(6, 'scale-3d');
-    }, 1150);
+    }, 850);
   }
 
   _shuffleLixi() {
@@ -370,11 +370,11 @@ class SceneController {
     this.audio.playTransition();
 
     const transitionMap = {
-      'zoom-in': { exit: 'exit-zoom-in', enter: 'enter-zoom-in', duration: 800 },
-      'page-turn': { exit: 'exit-page-turn', enter: 'enter-flip-3d', duration: 820 },
-      'rotate-y': { exit: 'exit-rotate-y', enter: 'enter-zoom-out', duration: 850 },
-      'scale-3d': { exit: 'exit-scale-3d', enter: 'enter-rotate-x', duration: 820 },
-      'fade': { exit: 'exit-fade', enter: 'enter-fade', duration: 700 }
+      'zoom-in': { exit: 'exit-zoom-in', enter: 'enter-zoom-in', duration: 580 },
+      'page-turn': { exit: 'exit-page-turn', enter: 'enter-flip-3d', duration: 580 },
+      'rotate-y': { exit: 'exit-rotate-y', enter: 'enter-zoom-out', duration: 580 },
+      'scale-3d': { exit: 'exit-scale-3d', enter: 'enter-rotate-x', duration: 580 },
+      'fade': { exit: 'exit-fade', enter: 'enter-fade', duration: 520 }
     };
 
     const anim = transitionMap[effect] || transitionMap.fade;
