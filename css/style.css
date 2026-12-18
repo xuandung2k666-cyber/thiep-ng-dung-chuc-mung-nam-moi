@@ -57,22 +57,12 @@ body {
   overflow: hidden;
 }
 
-/* Layer 1: Burgundy -> Ruby -> Deep Red-Black + Subtle Luxury Card Texture */
+/* Layer 1: Burgundy -> Ruby -> Deep Red-Black */
 .bg-base-gradient {
   position: absolute;
   inset: 0;
   background: radial-gradient(circle at 50% 42%, #7a001e 0%, #590019 36%, #2b000c 72%, #100005 100%);
   transition: filter 1s ease;
-}
-
-.bg-base-gradient::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('../assets/images/preview-2027.jpg') center center / cover no-repeat;
-  opacity: 0.16;
-  mix-blend-mode: screen;
-  pointer-events: none;
 }
 
 body.scene-4-active .bg-base-gradient {
@@ -1561,6 +1551,7 @@ body.scene-4-active #fireworks-canvas {
   position: absolute;
   inset: 0;
   border-radius: 14px;
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   display: flex;
   flex-direction: column;
@@ -1571,12 +1562,19 @@ body.scene-4-active #fireworks-canvas {
 }
 
 .lixi-front {
+  transform: rotateY(0deg) translateZ(1px);
   background: linear-gradient(155deg, var(--royal-red) 0%, var(--ruby) 52%, var(--burgundy) 100%);
   border: 2px solid var(--champagne-gold);
   box-shadow:
     0 12px 26px rgba(0, 0, 0, 0.75),
     inset 0 0 20px rgba(0, 0, 0, 0.38);
   gap: 10px;
+  transition: opacity 0.15s ease 0.25s;
+}
+
+.lixi-card.lixi-opened .lixi-front {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .lixi-front::before {
@@ -1593,7 +1591,7 @@ body.scene-4-active #fireworks-canvas {
 }
 
 .lixi-back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
   background: linear-gradient(145deg, var(--cream-white) 0%, var(--champagne-gold) 45%, var(--blush-pink) 100%);
   border: 2px solid var(--gold);
   box-shadow:
@@ -1618,6 +1616,8 @@ body.scene-4-active #fireworks-canvas {
 .lixi-seal {
   position: relative;
   z-index: 2;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   width: 52px;
   height: 52px;
   border-radius: 50%;
