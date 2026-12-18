@@ -7,7 +7,7 @@ class AudioManager {
   constructor() {
     this.ctx = null;
     this.masterGain = null;
-    this.volume = 0.55;
+    this.volume = 0.65;
     this.isPlaying = false;
     this.hasStarted = false;
     this.useMp3 = false;
@@ -15,11 +15,7 @@ class AudioManager {
     this.synthTimer = null;
     this.melodyStep = 0;
 
-    this.btnMusic = document.getElementById('btn-music');
-    this.volumeSlider = document.getElementById('volume-slider');
-
     this._initMp3Probe();
-    this._bindControls();
   }
 
   _initMp3Probe() {
@@ -66,18 +62,6 @@ class AudioManager {
       this.ctx.resume().catch(() => {});
     }
     return this.ctx;
-  }
-
-  _bindControls() {
-    if (this.btnMusic) {
-      this.btnMusic.addEventListener('click', () => this.toggleMusic());
-    }
-    if (this.volumeSlider) {
-      this.volumeSlider.value = String(this.volume);
-      this.volumeSlider.addEventListener('input', (e) => {
-        this.setVolume(Number(e.target.value));
-      });
-    }
   }
 
   startOnInteraction() {

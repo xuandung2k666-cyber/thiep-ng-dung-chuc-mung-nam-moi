@@ -469,7 +469,7 @@ body.scene-4-active #fireworks-canvas {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .scene.scene-active {
@@ -494,56 +494,56 @@ body.scene-4-active #fireworks-canvas {
   transform-style: preserve-3d;
 }
 
-/* Fantasy Transition Keyframes */
-.exit-zoom-in { animation: exitZoomIn 950ms var(--ease-3d) forwards; }
-.enter-zoom-in { animation: enterZoomIn 1000ms var(--ease-luxury) forwards; }
+/* Smooth GPU-composited Fantasy Transition Keyframes (no heavy blur) */
+.exit-zoom-in { animation: exitZoomIn 750ms var(--ease-luxury) forwards; }
+.enter-zoom-in { animation: enterZoomIn 800ms var(--ease-luxury) forwards; }
 
-.exit-page-turn { animation: exitPageTurn 1050ms var(--ease-3d) forwards; }
-.enter-flip-3d { animation: enterFlip3D 1050ms var(--ease-luxury) forwards; }
+.exit-page-turn { animation: exitPageTurn 820ms var(--ease-3d) forwards; }
+.enter-flip-3d { animation: enterFlip3D 820ms var(--ease-luxury) forwards; }
 
-.exit-rotate-y { animation: exitRotateY 950ms var(--ease-3d) forwards; }
-.enter-zoom-out { animation: enterZoomOut 1100ms var(--ease-luxury) forwards; }
+.exit-rotate-y { animation: exitRotateY 780ms var(--ease-3d) forwards; }
+.enter-zoom-out { animation: enterZoomOut 850ms var(--ease-luxury) forwards; }
 
-.exit-scale-3d { animation: exitScale3D 950ms var(--ease-3d) forwards; }
-.enter-rotate-x { animation: enterRotateX 1050ms var(--ease-luxury) forwards; }
+.exit-scale-3d { animation: exitScale3D 780ms var(--ease-3d) forwards; }
+.enter-rotate-x { animation: enterRotateX 820ms var(--ease-luxury) forwards; }
 
-.exit-fade { animation: exitFade 800ms ease forwards; }
-.enter-fade { animation: enterFade 850ms ease forwards; }
+.exit-fade { animation: exitFade 650ms ease forwards; }
+.enter-fade { animation: enterFade 700ms ease forwards; }
 
 @keyframes exitZoomIn {
-  0% { opacity: 1; transform: translateZ(0) scale(1); filter: blur(0); }
-  100% { opacity: 0; transform: translateZ(440px) scale(1.38); filter: blur(6px); }
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: translate3d(0, 0, 320px) scale(1.26); }
 }
 @keyframes enterZoomIn {
-  0% { opacity: 0; transform: translateZ(-480px) scale(0.7); filter: blur(6px); }
-  100% { opacity: 1; transform: translateZ(0) scale(1); filter: blur(0); }
+  0% { opacity: 0; transform: translate3d(0, 0, -340px) scale(0.76); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes exitPageTurn {
   0% { opacity: 1; transform: rotateY(0deg) scale(1); transform-origin: left center; }
-  100% { opacity: 0; transform: rotateY(-80deg) translateX(-18%) scale(0.88); transform-origin: left center; filter: blur(3px); }
+  100% { opacity: 0; transform: rotateY(-72deg) translateX(-14%) scale(0.9); transform-origin: left center; }
 }
 @keyframes enterFlip3D {
-  0% { opacity: 0; transform: rotateY(68deg) translateZ(-200px) scale(0.84); filter: blur(4px); }
-  100% { opacity: 1; transform: rotateY(0deg) translateZ(0) scale(1); filter: blur(0); }
+  0% { opacity: 0; transform: rotateY(58deg) translate3d(0, 0, -160px) scale(0.86); }
+  100% { opacity: 1; transform: rotateY(0deg) translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes exitRotateY {
-  0% { opacity: 1; transform: rotateY(0deg) translateZ(0) scale(1); }
-  100% { opacity: 0; transform: rotateY(-85deg) translateZ(-280px) scale(0.74); filter: blur(5px); }
+  0% { opacity: 1; transform: rotateY(0deg) translate3d(0, 0, 0) scale(1); }
+  100% { opacity: 0; transform: rotateY(-75deg) translate3d(0, 0, -220px) scale(0.78); }
 }
 @keyframes enterZoomOut {
-  0% { opacity: 0; transform: scale(1.48) translateZ(260px); filter: blur(6px); }
-  100% { opacity: 1; transform: scale(1) translateZ(0); filter: blur(0); }
+  0% { opacity: 0; transform: scale(1.32) translate3d(0, 0, 180px); }
+  100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
 }
 
 @keyframes exitScale3D {
-  0% { opacity: 1; transform: scale(1) translateZ(0); }
-  100% { opacity: 0; transform: scale(1.55) translateZ(320px); filter: blur(8px); }
+  0% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+  100% { opacity: 0; transform: scale(1.36) translate3d(0, 0, 220px); }
 }
 @keyframes enterRotateX {
-  0% { opacity: 0; transform: rotateX(40deg) translateZ(-220px) scale(0.84); filter: blur(4px); }
-  100% { opacity: 1; transform: rotateX(0deg) translateZ(0) scale(1); filter: blur(0); }
+  0% { opacity: 0; transform: rotateX(32deg) translate3d(0, 0, -180px) scale(0.86); }
+  100% { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes exitFade {
@@ -652,8 +652,8 @@ body.scene-4-active #fireworks-canvas {
 
 .env-inner-card.card-rise {
   opacity: 1;
-  transform: translateZ(28px) translateY(-136px) scale(1.04);
-  box-shadow: 0 0 50px rgba(255, 247, 233, 0.9), 0 0 34px rgba(246, 184, 200, 0.7);
+  transform: translateZ(36px) translateY(-185px) scale(1.05);
+  box-shadow: 0 0 50px rgba(255, 247, 233, 0.95), 0 0 34px rgba(246, 184, 200, 0.75);
 }
 
 .inner-card-border {
@@ -664,29 +664,33 @@ body.scene-4-active #fireworks-canvas {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: flex-start;
+  padding-top: 22px;
+  gap: 8px;
   color: var(--burgundy);
 }
 
 .inner-card-tag {
   font-family: var(--font-display);
-  font-size: 0.78rem;
-  letter-spacing: 0.24em;
-  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.22em;
+  font-weight: 800;
+  color: #700018;
 }
 
 .inner-card-year {
   font-family: var(--font-display);
-  font-size: 2.35rem;
+  font-size: 2.55rem;
   font-weight: 900;
   line-height: 1;
+  color: #590019;
 }
 
 .inner-card-from {
   font-family: var(--font-script);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 700;
+  color: #8b001f;
 }
 
 .env-front {

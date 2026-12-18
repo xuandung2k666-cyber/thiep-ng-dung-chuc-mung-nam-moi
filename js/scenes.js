@@ -370,11 +370,11 @@ class SceneController {
     this.audio.playTransition();
 
     const transitionMap = {
-      'zoom-in': { exit: 'exit-zoom-in', enter: 'enter-zoom-in', duration: 950 },
-      'page-turn': { exit: 'exit-page-turn', enter: 'enter-flip-3d', duration: 1000 },
-      'rotate-y': { exit: 'exit-rotate-y', enter: 'enter-zoom-out', duration: 1050 },
-      'scale-3d': { exit: 'exit-scale-3d', enter: 'enter-rotate-x', duration: 1000 },
-      'fade': { exit: 'exit-fade', enter: 'enter-fade', duration: 850 }
+      'zoom-in': { exit: 'exit-zoom-in', enter: 'enter-zoom-in', duration: 800 },
+      'page-turn': { exit: 'exit-page-turn', enter: 'enter-flip-3d', duration: 820 },
+      'rotate-y': { exit: 'exit-rotate-y', enter: 'enter-zoom-out', duration: 850 },
+      'scale-3d': { exit: 'exit-scale-3d', enter: 'enter-rotate-x', duration: 820 },
+      'fade': { exit: 'exit-fade', enter: 'enter-fade', duration: 700 }
     };
 
     const anim = transitionMap[effect] || transitionMap.fade;
