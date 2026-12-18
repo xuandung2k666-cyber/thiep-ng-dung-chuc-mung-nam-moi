@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Thiệp NG DŨNG CHÚC MỪNG NĂM MỚI</title>
+  <meta name="description" content="Thiệp chúc mừng năm mới 2027 Luxury Fantasy 3D từ Ng Dũng – Mở phong bì, ngắm pháo hoa và hái lộc lì xì đầu xuân." />
+
+  <!-- Open Graph & Link Preview (Zalo, Facebook, Messenger) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xuandung2k666-cyber.github.io/thiep-ng-dung-chuc-mung-nam-moi/" />
+  <meta property="og:site_name" content="Thiệp NG DŨNG CHÚC MỪNG NĂM MỚI" />
+  <meta property="og:title" content="Thiệp NG DŨNG CHÚC MỪNG NĂM MỚI 🎊" />
+  <meta property="og:description" content="Một món quà nhỏ dành tặng bạn! Mở phong bì 3D, xem lời chúc, ngắm pháo hoa và hái lộc lì xì 2027." />
+  <meta property="og:image" content="https://xuandung2k666-cyber.github.io/thiep-ng-dung-chuc-mung-nam-moi/assets/images/preview-2027.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Thiệp NG DŨNG CHÚC MỪNG NĂM MỚI" />
+  <meta name="twitter:description" content="Mở phong bì 3D, khám phá lời chúc năm mới 2027 và nhận bao lì xì may mắn từ Ng Dũng!" />
+  <meta name="twitter:image" content="https://xuandung2k666-cyber.github.io/thiep-ng-dung-chuc-mung-nam-moi/assets/images/preview-2027.jpg" />
+  <link rel="icon" type="image/jpeg" href="assets/images/preview-2027.jpg" />
+
+  <!-- Google Fonts: Cinzel, Playfair Display, Be Vietnam Pro, Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cinzel:wght@600;700;800;900&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- 6-Layer Fantasy Background (CSS Layers 1, 2, 5 + Canvas Layers 3, 4, 6) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <!-- Layer 1: Burgundy -> Ruby -> Deep Red-Black -->
+    <div class="bg-base-gradient"></div>
+    <!-- Layer 2: Aurora Glow & Golden/Champagne Pink Light Rays -->
+    <div class="bg-aurora-glow"></div>
+    <div class="bg-light-rays"></div>
+    <div class="bg-lens-flare"></div>
+    <!-- Layer 5: Soft Luxury Bokeh Orbs -->
+    <div class="bg-bokeh">
+      <span class="bokeh-orb b1"></span>
+      <span class="bokeh-orb b2"></span>
+      <span class="bokeh-orb b3"></span>
+      <span class="bokeh-orb b4"></span>
+      <span class="bokeh-orb b5"></span>
+    </div>
+    <div class="ambient-vignette"></div>
+  </div>
+
+  <!-- Canvas Layers 3, 4, 6: Magic Dust, Twinkling Stars, Depth Petals & 6-Type Fireworks -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+  <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <!-- Gold-Pink Fantasy Screen Flash Overlay -->
+  <div id="gold-flash-overlay" aria-hidden="true"></div>
+
+  <!-- Top-Right Luxury HUD Controls -->
+  <header class="hud-top" aria-label="Điều khiển giao diện">
+    <div class="hud-brand">
+      <span class="hud-brand-dot"></span>
+      <span>2027 &bull; NG DŨNG</span>
+    </div>
+    <div class="hud-controls">
+      <div class="audio-group" role="group" aria-label="Điều khiển âm thanh">
+        <button id="btn-music" class="hud-btn" type="button" title="Bật / Tắt nhạc nền" aria-label="Bật hoặc tắt nhạc nền" aria-pressed="false">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <input id="volume-slider" class="volume-slider" type="range" min="0.05" max="1" step="0.05" value="0.55" aria-label="Âm lượng nhạc nền" title="Âm lượng" />
+      </div>
+
+      <button id="btn-effects" class="hud-btn" type="button" title="Bật / Tắt hiệu ứng" aria-label="Bật hoặc tắt hiệu ứng" aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9L12 3z"></path>
+        </svg>
+      </button>
+
+      <button id="btn-fullscreen" class="hud-btn" type="button" title="Toàn màn hình" aria-label="Chế độ toàn màn hình" aria-pressed="false">
+        <svg class="icon-fs-enter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        <svg class="icon-fs-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 14 10 14 10 20"></polyline>
+          <polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" y1="10" x2="21" y2="3"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 3D Viewport Stage -->
+  <main id="stage" class="stage" aria-live="polite">
+
+    <!-- =====================================================
+         SCENE 01: PHONG BÌ 3D LUXURY FANTASY
+         ===================================================== -->
+    <section id="scene-1" class="scene scene-active" data-scene="1" aria-label="Cảnh 1: Phong bì 3D">
+      <div class="scene-inner scene-1-layout">
+        <div class="envelope-aura" aria-hidden="true"></div>
+
+        <div id="envelope-wrapper" class="envelope-wrapper">
+          <div id="envelope-3d" class="envelope-3d">
+            <!-- Back inner layer -->
+            <div class="env-back"></div>
+
+            <!-- Rising Golden-Pink Card inside envelope -->
+            <div id="env-inner-card" class="env-inner-card">
+              <div class="inner-card-border">
+                <span class="inner-card-tag">THƯ CHÚC TẾT</span>
+                <span class="inner-card-year">2027</span>
+                <span class="inner-card-from">Từ: Ng Dũng</span>
+              </div>
+            </div>
+
+            <!-- Envelope Front Pocket -->
+            <div class="env-front">
+              <div class="env-specular" aria-hidden="true"></div>
+              <div class="env-filigree" aria-hidden="true">
+                <svg viewBox="0 0 420 270" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="10" y="10" width="400" height="250" rx="12" stroke="url(#goldPinkGrad)" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.78"/>
+                  <rect x="18" y="18" width="384" height="234" rx="8" stroke="url(#roseGrad)" stroke-width="0.8" opacity="0.55"/>
+                  <path d="M22 48 C42 22, 68 22, 92 22 M398 48 C378 22, 352 22, 328 22 M22 222 C42 248, 68 248, 92 248 M398 222 C378 248, 352 248, 328 248" stroke="url(#goldPinkGrad)" stroke-width="2.2" stroke-linecap="round"/>
+                  <defs>
+                    <linearGradient id="goldPinkGrad" x1="0" y1="0" x2="420" y2="270" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#FFF7E9"/>
+                      <stop offset="35%" stop-color="#FFD700"/>
+                      <stop offset="70%" stop-color="#F6B8C8"/>
+                      <stop offset="100%" stop-color="#F7D98A"/>
+                    </linearGradient>
+                    <linearGradient id="roseGrad" x1="0" y1="0" x2="420" y2="270" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#D98B9B"/>
+                      <stop offset="100%" stop-color="#F7D98A"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="env-front-text">
+                <p class="env-title shimmer-text">HAPPY NEW YEAR</p>
+                <p class="env-year">2027</p>
+              </div>
+            </div>
+
+            <!-- Top Flap -->
+            <div id="env-flap" class="env-flap">
+              <div class="env-flap-inner"></div>
+            </div>
+
+            <!-- Gold & Champagne Pink Ribbon -->
+            <div id="env-ribbon" class="env-ribbon">
+              <div class="ribbon-h"></div>
+              <div class="ribbon-v"></div>
+              <div class="ribbon-bow">
+                <span class="bow-loop bow-left"></span>
+                <span class="bow-loop bow-right"></span>
+              </div>
+            </div>
+
+            <!-- Red Wax Seal with NĐ Monogram -->
+            <div id="env-wax-seal" class="env-wax-seal" aria-hidden="true">
+              <div class="wax-seal-ring">
+                <span class="wax-seal-text">NĐ</span>
+              </div>
+              <div class="wax-burst"></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="scene-1-subtitle">"Một món quà nhỏ dành tặng bạn"</p>
+
+        <button id="btn-open-envelope" class="btn-luxury" type="button">
+          <span class="btn-shine"></span>
+          <span class="btn-label">MỞ THIỆP NGAY</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 02: THIỆP 3D MỞ RA
+         ===================================================== -->
+    <section id="scene-2" class="scene" data-scene="2" aria-label="Cảnh 2: Thiệp 3D mở ra">
+      <div class="scene-inner scene-2-layout">
+        <div id="book-card" class="book-card">
+          <!-- Left Page -->
+          <div id="book-page-left" class="book-page book-page-left">
+            <div class="page-border-gold">
+              <div class="corner-ornament tl"></div>
+              <div class="corner-ornament tr"></div>
+              <div class="corner-ornament bl"></div>
+              <div class="corner-ornament br"></div>
+              <div class="page-light-sweep"></div>
+
+              <!-- Hoa Mai & Rose Gold Art -->
+              <div class="mai-art" aria-hidden="true">
+                <svg viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M25 295 C70 240, 95 195, 130 155 C160 120, 195 95, 235 55" stroke="#D98B9B" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M95 195 C65 165, 50 140, 35 110" stroke="#F7D98A" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M150 135 C180 145, 205 160, 225 180" stroke="#D98B9B" stroke-width="2.2" stroke-linecap="round"/>
+                  <g transform="translate(130, 155)">
+                    <circle cx="0" cy="-14" r="9" fill="#FFD700" opacity="0.95"/>
+                    <circle cx="13" cy="-4" r="9" fill="#F7D98A" opacity="0.95"/>
+                    <circle cx="8" cy="11" r="9" fill="#FFD700" opacity="0.95"/>
+                    <circle cx="-8" cy="11" r="9" fill="#F6B8C8" opacity="0.95"/>
+                    <circle cx="-13" cy="-4" r="9" fill="#FFD700" opacity="0.95"/>
+                    <circle cx="0" cy="0" r="5" fill="#A50021"/>
+                  </g>
+                  <g transform="translate(205, 85) scale(0.85)">
+                    <circle cx="0" cy="-14" r="9" fill="#F7D98A"/>
+                    <circle cx="13" cy="-4" r="9" fill="#FFD700"/>
+                    <circle cx="8" cy="11" r="9" fill="#F6B8C8"/>
+                    <circle cx="-8" cy="11" r="9" fill="#F7D98A"/>
+                    <circle cx="-13" cy="-4" r="9" fill="#FFD700"/>
+                    <circle cx="0" cy="0" r="5" fill="#A50021"/>
+                  </g>
+                  <g transform="translate(55, 130) scale(0.75)">
+                    <circle cx="0" cy="-14" r="9" fill="#FFD700"/>
+                    <circle cx="13" cy="-4" r="9" fill="#FFE1E9"/>
+                    <circle cx="8" cy="11" r="9" fill="#FFD700"/>
+                    <circle cx="-8" cy="11" r="9" fill="#F7D98A"/>
+                    <circle cx="-13" cy="-4" r="9" fill="#FFD700"/>
+                    <circle cx="0" cy="0" r="5" fill="#A50021"/>
+                  </g>
+                  <g transform="translate(215, 175) scale(0.65)">
+                    <circle cx="0" cy="-14" r="9" fill="#F6B8C8"/>
+                    <circle cx="13" cy="-4" r="9" fill="#FFD700"/>
+                    <circle cx="8" cy="11" r="9" fill="#F7D98A"/>
+                    <circle cx="-8" cy="11" r="9" fill="#FFE1E9"/>
+                    <circle cx="-13" cy="-4" r="9" fill="#FFD700"/>
+                    <circle cx="0" cy="0" r="5" fill="#A50021"/>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="left-page-caption">
+                <span class="ornament-line"></span>
+                <p>XUÂN BÌNH AN &bull; 2027</p>
+                <span class="ornament-line"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center Spine -->
+          <div class="book-spine" aria-hidden="true"></div>
+
+          <!-- Right Page (Flips on Next) -->
+          <div id="book-page-right" class="book-page book-page-right">
+            <div class="page-face page-front">
+              <div class="page-border-gold">
+                <div class="corner-ornament tl"></div>
+                <div class="corner-ornament tr"></div>
+                <div class="corner-ornament bl"></div>
+                <div class="corner-ornament br"></div>
+                <div class="page-light-sweep"></div>
+
+                <div class="right-page-content">
+                  <p class="card-kicker shimmer-text">CHÚC MỪNG NĂM MỚI</p>
+                  <p class="card-subtitle-en">HAPPY NEW YEAR 2027</p>
+                  <div class="metallic-2027-wrap">
+                    <h1 class="metallic-2027" data-text="2027">2027</h1>
+                  </div>
+                  <p class="card-quote">
+                    "Chào đón một năm mới với thật nhiều hy vọng và những điều tuyệt vời!"
+                  </p>
+                </div>
+              </div>
+            </div>
+            <!-- Back face visible when turning page -->
+            <div class="page-face page-back">
+              <div class="page-border-gold">
+                <div class="page-back-emblem">NG DŨNG &bull; 2027</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-scene2-next" class="btn-luxury" type="button">
+          <span class="btn-shine"></span>
+          <span class="btn-label">TIẾP TỤC KHÁM PHÁ</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 03: LỜI CHÚC TỪ NG DŨNG
+         ===================================================== -->
+    <section id="scene-3" class="scene" data-scene="3" aria-label="Cảnh 3: Lời chúc năm mới từ Ng Dũng">
+      <div class="scene-3-spotlight" aria-hidden="true"></div>
+
+      <!-- Swaying Lanterns -->
+      <div class="lanterns-layer" aria-hidden="true">
+        <div class="lantern lantern-left">
+          <div class="lantern-cord"></div>
+          <div class="lantern-cap-top"></div>
+          <div class="lantern-body"><span>PHÚC</span></div>
+          <div class="lantern-cap-bottom"></div>
+          <div class="lantern-tassel"></div>
+        </div>
+        <div class="lantern lantern-right">
+          <div class="lantern-cord"></div>
+          <div class="lantern-cap-top"></div>
+          <div class="lantern-body"><span>LỘC</span></div>
+          <div class="lantern-cap-bottom"></div>
+          <div class="lantern-tassel"></div>
+        </div>
+      </div>
+
+      <!-- Peach Blossoms (Hoa Đào) & Rose Gold branches on sides -->
+      <div class="blossom-side blossom-left" aria-hidden="true">
+        <svg viewBox="0 0 120 320" fill="none">
+          <path d="M0 300 C40 240, 25 170, 70 110 C90 80, 75 40, 105 15" stroke="#D98B9B" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(65,115)"><circle r="10" fill="#F6B8C8"/><circle cx="8" cy="6" r="8" fill="#FFE1E9"/><circle cx="-8" cy="6" r="8" fill="#D98B9B"/><circle cx="0" cy="-8" r="8" fill="#FFE1E9"/><circle r="4" fill="#FFD700"/></g>
+          <g transform="translate(38,195) scale(0.85)"><circle r="10" fill="#F6B8C8"/><circle cx="8" cy="6" r="8" fill="#FFE1E9"/><circle cx="-8" cy="6" r="8" fill="#D98B9B"/><circle cx="0" cy="-8" r="8" fill="#FFE1E9"/><circle r="4" fill="#FFD700"/></g>
+          <g transform="translate(88,45) scale(0.75)"><circle r="10" fill="#F6B8C8"/><circle cx="8" cy="6" r="8" fill="#FFE1E9"/><circle cx="-8" cy="6" r="8" fill="#D98B9B"/><circle cx="0" cy="-8" r="8" fill="#FFE1E9"/><circle r="4" fill="#FFD700"/></g>
+        </svg>
+      </div>
+      <div class="blossom-side blossom-right" aria-hidden="true">
+        <svg viewBox="0 0 120 320" fill="none">
+          <path d="M120 300 C80 240, 95 170, 50 110 C30 80, 45 40, 15 15" stroke="#D98B9B" stroke-width="3" stroke-linecap="round"/>
+          <g transform="translate(55,115)"><circle r="10" fill="#F6B8C8"/><circle cx="8" cy="6" r="8" fill="#FFE1E9"/><circle cx="-8" cy="6" r="8" fill="#D98B9B"/><circle cx="0" cy="-8" r="8" fill="#FFE1E9"/><circle r="4" fill="#FFD700"/></g>
+          <g transform="translate(82,195) scale(0.85)"><circle r="10" fill="#F6B8C8"/><circle cx="8" cy="6" r="8" fill="#FFE1E9"/><circle cx="-8" cy="6" r="8" fill="#D98B9B"/><circle cx="0" cy="-8" r="8" fill="#FFE1E9"/><circle r="4" fill="#FFD700"/></g>
+          <g transform="translate(32,45) scale(0.75)"><circle r="10" fill="#F6B8C8"/><circle cx="8" cy="6" r="8" fill="#FFE1E9"/><circle cx="-8" cy="6" r="8" fill="#D98B9B"/><circle cx="0" cy="-8" r="8" fill="#FFE1E9"/><circle r="4" fill="#FFD700"/></g>
+        </svg>
+      </div>
+
+      <div class="scene-inner scene-3-layout">
+        <div id="wishes-frame" class="wishes-frame-3d">
+          <div class="corner-ornament tl"></div>
+          <div class="corner-ornament tr"></div>
+          <div class="corner-ornament bl"></div>
+          <div class="corner-ornament br"></div>
+
+          <div class="corner-mai corner-mai-tl" aria-hidden="true">✿</div>
+          <div class="corner-mai corner-mai-br" aria-hidden="true">✿</div>
+
+          <h2 class="wishes-title">🎊 NG DŨNG KÍNH CHÚC 🎊</h2>
+
+          <div id="wishes-body" class="wishes-body">
+            <p class="wish-line" data-delay="0">"Nhân dịp năm mới 2027,</p>
+            <p class="wish-line" data-delay="1">
+              Ng Dũng xin gửi đến bạn và gia đình<br />
+              những lời chúc tốt đẹp và chân thành nhất.
+            </p>
+            <p class="wish-line" data-delay="2">Chúc mọi người một năm mới:</p>
+            <p class="wish-line wish-highlight-block" data-delay="3">
+              <span class="gold-glow-word">AN KHANG</span> – <span class="gold-glow-word">THỊNH VƯỢNG</span><br />
+              VẠN SỰ NHƯ Ý – <span class="gold-glow-word">TÀI LỘC</span> DỒI DÀO<br />
+              SỨC KHỎE – BÌNH AN – HẠNH PHÚC.
+            </p>
+            <p class="wish-line" data-delay="4">
+              Chúc cho mọi dự định đều thành công,<br />
+              mọi khó khăn đều vượt qua,<br />
+              mọi ước mơ đều trở thành hiện thực.
+            </p>
+            <p class="wish-line" data-delay="5">
+              Mong rằng năm 2027 sẽ là một năm<br />
+              tràn ngập tiếng cười, may mắn và thành công!"
+            </p>
+          </div>
+        </div>
+
+        <button id="btn-scene3-next" class="btn-luxury" type="button">
+          <span class="btn-shine"></span>
+          <span class="btn-label">NHẬN LỜI CHÚC TIẾP THEO</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 04: ĐẠI TIỆC PHÁO HOA 2027
+         ===================================================== -->
+    <section id="scene-4" class="scene" data-scene="4" aria-label="Cảnh 4: Đại tiệc pháo hoa 2027">
+      <div class="scene-inner scene-4-layout">
+        <div class="fireworks-hint">Chạm vào màn hình để bắn pháo hoa</div>
+
+        <div id="hero-2027-box" class="hero-2027-box">
+          <p class="hero-subtitle shimmer-text">HAPPY NEW YEAR</p>
+          <div class="hero-year-3d" aria-label="2027">
+            <span class="year-layer year-shadow" aria-hidden="true">2027</span>
+            <span class="year-layer year-extrude" aria-hidden="true">2027</span>
+            <span class="year-layer year-main">2027</span>
+          </div>
+        </div>
+
+        <p class="scene-4-quote">
+          "Một năm mới – Một khởi đầu mới – Một hành trình rực rỡ!"
+        </p>
+
+        <button id="btn-scene4-next" class="btn-luxury" type="button">
+          <span class="btn-shine"></span>
+          <span class="btn-label">XEM LỜI CHÚC CUỐI CÙNG</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 05: LỜI CHÚC KẾT THÚC & CHỮ KÝ NG DŨNG
+         ===================================================== -->
+    <section id="scene-5" class="scene" data-scene="5" aria-label="Cảnh 5: Lời chúc kết thúc và chữ ký Ng Dũng">
+      <div class="scene-inner scene-5-layout">
+        <div class="closing-card-3d">
+          <div class="corner-ornament tl"></div>
+          <div class="corner-ornament tr"></div>
+          <div class="corner-ornament bl"></div>
+          <div class="corner-ornament br"></div>
+
+          <h2 class="closing-title shimmer-text">CẢM ƠN BẠN ĐÃ MỞ THIỆP!</h2>
+
+          <p class="closing-poem">
+            "Chúc bạn và gia đình một năm mới 2027<br />
+            Bình an trong cuộc sống,<br />
+            May mắn trong công việc,<br />
+            Hạnh phúc trong tình yêu,<br />
+            Thành công trong mọi dự định."
+          </p>
+
+          <div class="signature-block">
+            <p class="signature-label">THÂN GỬI,</p>
+            <div class="signature-row">
+              <span id="signature-name" class="signature-name">NG DŨNG</span>
+              <span class="signature-heart" aria-label="Trái tim">❤️</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scene-5-actions">
+          <button id="btn-replay" class="btn-luxury btn-secondary" type="button">
+            <span class="btn-shine"></span>
+            <span class="btn-label">XEM LẠI TỪ ĐẦU</span>
+          </button>
+          <button id="btn-final-fireworks" class="btn-luxury" type="button">
+            <span class="btn-shine"></span>
+            <span class="btn-label">BẮN PHÁO HOA LẦN CUỐI</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 06: 6 BAO LÌ XÌ MAY MẮN (10k - 100k)
+         ===================================================== -->
+    <section id="scene-6" class="scene" data-scene="6" aria-label="Cảnh 6: Chọn bao lì xì may mắn">
+      <div class="scene-inner scene-6-layout">
+        <div class="lixi-header">
+          <h2 class="lixi-title shimmer-text">🧧 HÁI LỘC ĐẦU XUÂN 2027 🧧</h2>
+          <p class="lixi-subtitle">Chọn một bao lì xì may mắn từ Ng Dũng nhé!</p>
+        </div>
+
+        <div id="lixi-grid" class="lixi-grid">
+          <button class="lixi-card" type="button" data-index="0" aria-label="Bao lì xì số 1">
+            <div class="lixi-inner">
+              <div class="lixi-face lixi-front">
+                <div class="lixi-border"></div>
+                <span class="lixi-seal">LỘC</span>
+                <span class="lixi-tag">2027</span>
+              </div>
+              <div class="lixi-face lixi-back">
+                <div class="lixi-border"></div>
+                <span class="lixi-congrats">LÌ XÌ</span>
+                <span class="lixi-amount">10k</span>
+                <span class="lixi-from">Ng Dũng</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="lixi-card" type="button" data-index="1" aria-label="Bao lì xì số 2">
+            <div class="lixi-inner">
+              <div class="lixi-face lixi-front">
+                <div class="lixi-border"></div>
+                <span class="lixi-seal">PHÚC</span>
+                <span class="lixi-tag">2027</span>
+              </div>
+              <div class="lixi-face lixi-back">
+                <div class="lixi-border"></div>
+                <span class="lixi-congrats">LÌ XÌ</span>
+                <span class="lixi-amount">20k</span>
+                <span class="lixi-from">Ng Dũng</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="lixi-card" type="button" data-index="2" aria-label="Bao lì xì số 3">
+            <div class="lixi-inner">
+              <div class="lixi-face lixi-front">
+                <div class="lixi-border"></div>
+                <span class="lixi-seal">THỌ</span>
+                <span class="lixi-tag">2027</span>
+              </div>
+              <div class="lixi-face lixi-back">
+                <div class="lixi-border"></div>
+                <span class="lixi-congrats">LÌ XÌ</span>
+                <span class="lixi-amount">30k</span>
+                <span class="lixi-from">Ng Dũng</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="lixi-card" type="button" data-index="3" aria-label="Bao lì xì số 4">
+            <div class="lixi-inner">
+              <div class="lixi-face lixi-front">
+                <div class="lixi-border"></div>
+                <span class="lixi-seal">TÀI</span>
+                <span class="lixi-tag">2027</span>
+              </div>
+              <div class="lixi-face lixi-back">
+                <div class="lixi-border"></div>
+                <span class="lixi-congrats">LÌ XÌ</span>
+                <span class="lixi-amount">50k</span>
+                <span class="lixi-from">Ng Dũng</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="lixi-card" type="button" data-index="4" aria-label="Bao lì xì số 5">
+            <div class="lixi-inner">
+              <div class="lixi-face lixi-front">
+                <div class="lixi-border"></div>
+                <span class="lixi-seal">AN</span>
+                <span class="lixi-tag">2027</span>
+              </div>
+              <div class="lixi-face lixi-back">
+                <div class="lixi-border"></div>
+                <span class="lixi-congrats">LÌ XÌ</span>
+                <span class="lixi-amount">70k</span>
+                <span class="lixi-from">Ng Dũng</span>
+              </div>
+            </div>
+          </button>
+
+          <button class="lixi-card" type="button" data-index="5" aria-label="Bao lì xì số 6">
+            <div class="lixi-inner">
+              <div class="lixi-face lixi-front">
+                <div class="lixi-border"></div>
+                <span class="lixi-seal">XUÂN</span>
+                <span class="lixi-tag">2027</span>
+              </div>
+              <div class="lixi-face lixi-back">
+                <div class="lixi-border"></div>
+                <span class="lixi-congrats">LÌ XÌ</span>
+                <span class="lixi-amount">100k</span>
+                <span class="lixi-from">Ng Dũng</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <p id="lixi-result" class="lixi-result" aria-live="polite"></p>
+
+        <div class="scene-6-actions">
+          <button id="btn-scene6-replay" class="btn-luxury btn-secondary" type="button">
+            <span class="btn-shine"></span>
+            <span class="btn-label">XEM LẠI TỪ ĐẦU</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Hidden Bottom Progress HUD (kept hidden per user preference) -->
+  <nav class="hud-bottom" aria-label="Tiến trình xem thiệp" hidden>
+    <div id="scene-indicator-text" class="scene-indicator-text">SCENE 01/05</div>
+    <div class="scene-dots" role="tablist" aria-label="Chọn cảnh">
+      <button class="scene-dot active" data-target="1" type="button" role="tab" aria-selected="true" aria-label="Cảnh 1"></button>
+      <button class="scene-dot" data-target="2" type="button" role="tab" aria-selected="false" aria-label="Cảnh 2"></button>
+      <button class="scene-dot" data-target="3" type="button" role="tab" aria-selected="false" aria-label="Cảnh 3"></button>
+      <button class="scene-dot" data-target="4" type="button" role="tab" aria-selected="false" aria-label="Cảnh 4"></button>
+      <button class="scene-dot" data-target="5" type="button" role="tab" aria-selected="false" aria-label="Cảnh 5"></button>
+    </div>
+  </nav>
+
+  <!-- Scripts -->
+  <script src="js/audio.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
