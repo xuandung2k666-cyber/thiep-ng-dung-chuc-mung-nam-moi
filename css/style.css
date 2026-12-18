@@ -69,15 +69,15 @@ body.scene-4-active .bg-base-gradient {
   background: radial-gradient(circle at 50% 45%, #3d0010 0%, #1d0008 45%, #080003 100%);
 }
 
-/* Layer 2: Aurora Glow (Gold & Champagne Pink) */
+/* Layer 2: Aurora Glow (Gold & Champagne Pink) - GPU promoted */
 .bg-aurora-glow {
   position: absolute;
-  inset: -25%;
+  inset: -15%;
   background:
     radial-gradient(ellipse 65% 45% at 30% 35%, rgba(246, 184, 200, 0.16) 0%, transparent 68%),
     radial-gradient(ellipse 60% 50% at 72% 62%, rgba(247, 217, 138, 0.18) 0%, transparent 68%),
     radial-gradient(circle at 50% 50%, rgba(208, 0, 50, 0.2) 0%, transparent 72%);
-  filter: blur(36px);
+  will-change: transform, opacity;
   animation: auroraDrift 14s ease-in-out infinite alternate;
 }
 
@@ -455,10 +455,12 @@ body.scene-4-active #fireworks-canvas {
   justify-content: center;
   padding: 64px 20px 44px;
   transform-style: preserve-3d;
+  -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  contain: layout style;
   will-change: transform, opacity;
 }
 
@@ -484,56 +486,56 @@ body.scene-4-active #fireworks-canvas {
   transform-style: preserve-3d;
 }
 
-/* Crisp, decisive 60fps GPU-composited transitions */
-.exit-zoom-in { animation: exitZoomIn 320ms cubic-bezier(0.4, 0, 1, 1) forwards; }
-.enter-zoom-in { animation: enterZoomIn 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
+/* Ultra-snappy, silky 60-120fps GPU-only transitions */
+.exit-zoom-in { animation: exitZoomIn 240ms cubic-bezier(0.32, 0, 0.67, 0) forwards; }
+.enter-zoom-in { animation: enterZoomIn 380ms cubic-bezier(0.16, 1, 0.3, 1) 50ms both; }
 
-.exit-page-turn { animation: exitPageTurn 340ms cubic-bezier(0.4, 0, 1, 1) forwards; }
-.enter-flip-3d { animation: enterFlip3D 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
+.exit-page-turn { animation: exitPageTurn 250ms cubic-bezier(0.32, 0, 0.67, 0) forwards; }
+.enter-flip-3d { animation: enterFlip3D 380ms cubic-bezier(0.16, 1, 0.3, 1) 50ms both; }
 
-.exit-rotate-y { animation: exitRotateY 320ms cubic-bezier(0.4, 0, 1, 1) forwards; }
-.enter-zoom-out { animation: enterZoomOut 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
+.exit-rotate-y { animation: exitRotateY 240ms cubic-bezier(0.32, 0, 0.67, 0) forwards; }
+.enter-zoom-out { animation: enterZoomOut 380ms cubic-bezier(0.16, 1, 0.3, 1) 50ms both; }
 
-.exit-scale-3d { animation: exitScale3D 320ms cubic-bezier(0.4, 0, 1, 1) forwards; }
-.enter-rotate-x { animation: enterRotateX 480ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both; }
+.exit-scale-3d { animation: exitScale3D 240ms cubic-bezier(0.32, 0, 0.67, 0) forwards; }
+.enter-rotate-x { animation: enterRotateX 380ms cubic-bezier(0.16, 1, 0.3, 1) 50ms both; }
 
-.exit-fade { animation: exitFade 280ms ease-in forwards; }
-.enter-fade { animation: enterFade 420ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both; }
+.exit-fade { animation: exitFade 220ms ease-in forwards; }
+.enter-fade { animation: enterFade 340ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both; }
 
 @keyframes exitZoomIn {
-  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-  100% { opacity: 0; transform: translate3d(0, 0, 320px) scale(1.26); }
+  0% { opacity: 1; transform: scale3d(1, 1, 1); }
+  100% { opacity: 0; transform: scale3d(1.18, 1.18, 1); }
 }
 @keyframes enterZoomIn {
-  0% { opacity: 0; transform: translate3d(0, 0, -340px) scale(0.76); }
-  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: scale3d(0.84, 0.84, 1); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1); }
 }
 
 @keyframes exitPageTurn {
-  0% { opacity: 1; transform: rotateY(0deg) scale(1); transform-origin: left center; }
-  100% { opacity: 0; transform: rotateY(-72deg) translateX(-14%) scale(0.9); transform-origin: left center; }
+  0% { opacity: 1; transform: rotateY(0deg) scale3d(1, 1, 1); transform-origin: left center; }
+  100% { opacity: 0; transform: rotateY(-55deg) translate3d(-10%, 0, 0) scale3d(0.92, 0.92, 1); transform-origin: left center; }
 }
 @keyframes enterFlip3D {
-  0% { opacity: 0; transform: rotateY(58deg) translate3d(0, 0, -160px) scale(0.86); }
-  100% { opacity: 1; transform: rotateY(0deg) translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: rotateY(42deg) scale3d(0.9, 0.9, 1); }
+  100% { opacity: 1; transform: rotateY(0deg) scale3d(1, 1, 1); }
 }
 
 @keyframes exitRotateY {
-  0% { opacity: 1; transform: rotateY(0deg) translate3d(0, 0, 0) scale(1); }
-  100% { opacity: 0; transform: rotateY(-75deg) translate3d(0, 0, -220px) scale(0.78); }
+  0% { opacity: 1; transform: rotateY(0deg) scale3d(1, 1, 1); }
+  100% { opacity: 0; transform: rotateY(-55deg) scale3d(0.86, 0.86, 1); }
 }
 @keyframes enterZoomOut {
-  0% { opacity: 0; transform: scale(1.32) translate3d(0, 0, 180px); }
-  100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+  0% { opacity: 0; transform: scale3d(1.18, 1.18, 1); }
+  100% { opacity: 1; transform: scale3d(1, 1, 1); }
 }
 
 @keyframes exitScale3D {
-  0% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
-  100% { opacity: 0; transform: scale(1.36) translate3d(0, 0, 220px); }
+  0% { opacity: 1; transform: scale3d(1, 1, 1); }
+  100% { opacity: 0; transform: scale3d(1.2, 1.2, 1); }
 }
 @keyframes enterRotateX {
-  0% { opacity: 0; transform: rotateX(32deg) translate3d(0, 0, -180px) scale(0.86); }
-  100% { opacity: 1; transform: rotateX(0deg) translate3d(0, 0, 0) scale(1); }
+  0% { opacity: 0; transform: rotateX(22deg) scale3d(0.9, 0.9, 1); }
+  100% { opacity: 1; transform: rotateX(0deg) scale3d(1, 1, 1); }
 }
 
 @keyframes exitFade {
