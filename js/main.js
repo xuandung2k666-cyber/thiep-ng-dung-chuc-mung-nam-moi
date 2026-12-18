@@ -48,11 +48,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Pause audio synth when tab is hidden, resume if needed
+  // Start music automatically on first interaction anywhere (unless user clicks mute)
+  const unlockAudioOnce = (e) => {
+    if (e.target && e.target.closest && e.target.closest('#btn-music')) return;
+    audioManager.startOnInteraction();
+    document.removeEventListener('pointerdown', unlockAudioOnce);
+  };
+  document.addEventListener('pointerdown', unlockAudioOnce, { passive: true });
+
+  // Keep music playing if browser resumes tab
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && audioManager.mp3Audio && !audioManager.mp3Audio.paused) {
-      audioManager.mp3Audio.pause();
-    } else if (!document.hidden && audioManager.isPlaying && audioManager.useMp3 && audioManager.mp3Audio) {
+    if (!document.hidden && audioManager.isPlaying && audioManager.useMp3 && audioManager.mp3Audio && audioManager.mp3Audio.paused) {
       audioManager.mp3Audio.play().catch(() => {});
     }
   });

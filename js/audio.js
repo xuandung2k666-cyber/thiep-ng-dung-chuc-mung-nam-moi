@@ -43,6 +43,13 @@ class AudioManager {
       this.mp3Failed = true;
     });
 
+    audio.addEventListener('ended', () => {
+      if (this.isPlaying) {
+        audio.currentTime = 0;
+        audio.play().catch(() => {});
+      }
+    });
+
     this.mp3Audio = audio;
   }
 
